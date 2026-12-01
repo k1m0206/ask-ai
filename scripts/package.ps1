@@ -4,7 +4,7 @@
 
     [string]$Configuration = "Release",
 
-    [string]$Version = "1.1.0",
+    [string]$Version = "1.2.0",
 
     [switch]$Install
 )
