@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="plugin_name" xml:space="preserve">
+    <value>Ask AI</value>
+  </data>
+  <data name="plugin_description" xml:space="preserve">
+    <value>使用默认浏览器快速打开 Gemini、ChatGPT、Claude、DeepSeek、Kimi 等常见及自定义 AI 对话网站</value>
+  </data>
+  <data name="open_new_chat_title" xml:space="preserve">
+    <value>打开 {0}</value>
+  </data>
+  <data name="open_new_chat_subtitle" xml:space="preserve">
+    <value>在 {0} 中打开新对话页面</value>
+  </data>
+  <data name="open_new_chat_subtitle_with_alias" xml:space="preserve">
+    <value>在 {0} 中打开新对话页面 · 别名: {1}</value>
+  </data>
+  <data name="ask_provider_title" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ask_provider_subtitle_url" xml:space="preserve">
+    <value>在 {1} 中向 {0} 提问</value>
+  </data>
+  <data name="ask_provider_subtitle_clipboard" xml:space="preserve">
+    <value>在 {1} 中打开 {0} 并复制提问到剪贴板（Ctrl+V 粘贴）</value>
+  </data>
+  <data name="ask_provider_subtitle_open_only" xml:space="preserve">
+    <value>在 {1} 中打开 {0} 新对话页面</value>
+  </data>
+  <data name="no_providers_title" xml:space="preserve">
+    <value>未启用任何 AI 网站</value>
+  </data>
+  <data name="no_providers_subtitle" xml:space="preserve">
+    <value>请在 PowerToys Run &gt; Ask AI 设置中勾选内置 AI 或添加自定义网站</value>
+  </data>
+  <data name="open_failed" xml:space="preserve">
+    <value>无法打开 {0}。</value>
+  </data>
+  <data name="context_open_homepage" xml:space="preserve">
+    <value>仅打开新对话首页 (Ctrl+Shift+O)</value>
+  </data>
+  <data name="context_copy_url" xml:space="preserve">
+    <value>复制链接 (Ctrl+C)</value>
+  </data>
+  <data name="context_copy_prompt" xml:space="preserve">
+    <value>复制提问内容 (Ctrl+Shift+C)</value>
+  </data>
+  <data name="setting_enable_alias_label" xml:space="preserve">
+    <value>启用短别名快速定位（例如 "aa g 你的问题"）</value>
+  </data>
+  <data name="setting_enable_alias_desc" xml:space="preserve">
+    <value>当输入以 AI 别名或名称开头时（如 g、gpt、c、ds、k、p、grok），优先置顶对应 AI。</value>
+  </data>
+  <data name="setting_copy_fallback_label" xml:space="preserve">
+    <value>不支持 URL 预填的网站自动复制提问到剪贴板</value>
+  </data>
+  <data name="setting_copy_fallback_desc" xml:space="preserve">
+    <value>打开 DeepSeek、Kimi 等不支持 URL 传参的 AI 新对话页时，自动复制问题方便直接 Ctrl+V 粘贴。</value>
+  </data>
+  <data name="setting_always_copy_label" xml:space="preserve">
+    <value>始终复制提问到剪贴板</value>
+  </data>
+  <data name="setting_always_copy_desc" xml:space="preserve">
+    <value>即使目标 AI 支持 URL 参数预填，也同步将问题复制到剪贴板作为备份。</value>
+  </data>
+  <data name="setting_order_label" xml:space="preserve">
+    <value>快速选择栏排序（可选）</value>
+  </data>
+  <data name="setting_order_desc" xml:space="preserve">
+    <value>使用逗号分隔别名或名称将常用 AI 置顶，例如：g, gpt, ds, k, c</value>
+  </data>
+  <data name="setting_custom_providers_label" xml:space="preserve">
+    <value>自定义 AI 网站（每行一个）</value>
+  </data>
+  <data name="setting_custom_providers_desc" xml:space="preserve">
+    <value>格式：名称 | 别名 | 新对话URL | 提问URL模板(可选，用 {query} 占位)。# 开头为注释行。</value>
+  </data>
+  <data name="setting_enable_provider_label" xml:space="preserve">
+    <value>启用 {0}</value>
+  </data>
+  <data name="setting_enable_provider_desc" xml:space="preserve">
+    <value>别名: {0} · {1}</value>
+  </data>
+</root>

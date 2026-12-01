@@ -1,0 +1,14 @@
+{
+  "ID": "9563FF6C1A5D40DCACF5FEA3122D9926",
+  "ActionKeyword": "aa",
+  "IsGlobal": false,
+  "Name": "Ask AI",
+  "Author": "k1m0206",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "https://github.com/k1m0206/ask-ai",
+  "ExecuteFileName": "Community.PowerToys.Run.Plugin.AskAI.dll",
+  "IcoPathDark": "Images\\AskAI.dark.png",
+  "IcoPathLight": "Images\\AskAI.light.png",
+  "DynamicLoading": false
+}

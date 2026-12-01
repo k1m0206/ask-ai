@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="plugin_name" xml:space="preserve">
+    <value>Ask AI</value>
+  </data>
+  <data name="plugin_description" xml:space="preserve">
+    <value>Quickly ask Gemini, ChatGPT, Claude, DeepSeek, Kimi and custom AI sites in your default browser</value>
+  </data>
+  <data name="open_new_chat_title" xml:space="preserve">
+    <value>Open {0}</value>
+  </data>
+  <data name="open_new_chat_subtitle" xml:space="preserve">
+    <value>Open new chat in {0}</value>
+  </data>
+  <data name="open_new_chat_subtitle_with_alias" xml:space="preserve">
+    <value>Open new chat in {0} · alias: {1}</value>
+  </data>
+  <data name="ask_provider_title" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ask_provider_subtitle_url" xml:space="preserve">
+    <value>Ask {0} in {1}</value>
+  </data>
+  <data name="ask_provider_subtitle_clipboard" xml:space="preserve">
+    <value>Open {0} in {1} &amp; copy prompt to clipboard (Ctrl+V)</value>
+  </data>
+  <data name="ask_provider_subtitle_open_only" xml:space="preserve">
+    <value>Open {0} new chat in {1}</value>
+  </data>
+  <data name="no_providers_title" xml:space="preserve">
+    <value>No AI providers enabled</value>
+  </data>
+  <data name="no_providers_subtitle" xml:space="preserve">
+    <value>Enable built-in AI sites or add custom sites in PowerToys Run &gt; Ask AI settings</value>
+  </data>
+  <data name="open_failed" xml:space="preserve">
+    <value>Failed to open {0}.</value>
+  </data>
+  <data name="context_open_homepage" xml:space="preserve">
+    <value>Open new chat page (Ctrl+Shift+O)</value>
+  </data>
+  <data name="context_copy_url" xml:space="preserve">
+    <value>Copy URL (Ctrl+C)</value>
+  </data>
+  <data name="context_copy_prompt" xml:space="preserve">
+    <value>Copy prompt (Ctrl+Shift+C)</value>
+  </data>
+  <data name="setting_enable_alias_label" xml:space="preserve">
+    <value>Enable short alias prefix (e.g. "aa g your question")</value>
+  </data>
+  <data name="setting_enable_alias_desc" xml:space="preserve">
+    <value>Prioritize the matching AI when your query starts with its alias or name (g, gpt, c, ds, k, p, grok).</value>
+  </data>
+  <data name="setting_copy_fallback_label" xml:space="preserve">
+    <value>Auto-copy prompt for sites without URL pre-fill</value>
+  </data>
+  <data name="setting_copy_fallback_desc" xml:space="preserve">
+    <value>For sites like DeepSeek and Kimi that don't support URL parameters, copy your prompt to the clipboard before opening.</value>
+  </data>
+  <data name="setting_always_copy_label" xml:space="preserve">
+    <value>Always copy prompt to clipboard</value>
+  </data>
+  <data name="setting_always_copy_desc" xml:space="preserve">
+    <value>Also copy the prompt to clipboard even for sites supporting URL query parameters.</value>
+  </data>
+  <data name="setting_order_label" xml:space="preserve">
+    <value>Quick-pick order (optional)</value>
+  </data>
+  <data name="setting_order_desc" xml:space="preserve">
+    <value>Comma-separated aliases or names to pin at the top, e.g.: g, gpt, ds, k, c</value>
+  </data>
+  <data name="setting_custom_providers_label" xml:space="preserve">
+    <value>Custom AI websites (one per line)</value>
+  </data>
+  <data name="setting_custom_providers_desc" xml:space="preserve">
+    <value>Format: Name | Alias | NewChatUrl | PromptUrlTemplate (optional, use {query}). Lines starting with # are ignored.</value>
+  </data>
+  <data name="setting_enable_provider_label" xml:space="preserve">
+    <value>Show {0}</value>
+  </data>
+  <data name="setting_enable_provider_desc" xml:space="preserve">
+    <value>Alias: {0} · {1}</value>
+  </data>
+</root>
