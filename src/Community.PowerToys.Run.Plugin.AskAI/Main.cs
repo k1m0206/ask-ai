@@ -165,9 +165,16 @@ namespace Community.PowerToys.Run.Plugin.AskAI
         {
             ArgumentNullException.ThrowIfNull(query);
 
+            bool isGlobalQuery = string.IsNullOrEmpty(query.ActionKeyword);
+
             var providers = _enabledProviders;
             if (providers.Count == 0)
             {
+                if (isGlobalQuery)
+                {
+                    return new List<Result>(0);
+                }
+
                 return new List<Result>
                 {
                     new()
@@ -180,8 +187,13 @@ namespace Community.PowerToys.Run.Plugin.AskAI
                 };
             }
 
+            var candidates = QueryParser.BuildCandidates(query.Search, providers, _enableAliasPrefix, isGlobalQuery);
+            if (candidates.Count == 0)
+            {
+                return new List<Result>(0);
+            }
+
             string browserName = BrowserInfo.Name ?? BrowserInfo.MSEdgeName;
-            var candidates = QueryParser.BuildCandidates(query.Search, providers, _enableAliasPrefix);
             var results = new List<Result>(candidates.Count);
 
             foreach (var candidate in candidates)

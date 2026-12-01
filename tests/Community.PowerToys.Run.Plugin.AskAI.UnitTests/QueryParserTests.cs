@@ -18,31 +18,31 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
             Assert.Equal(providers.Count, candidates.Count);
             Assert.All(candidates, c => Assert.Equal(string.Empty, c.Prompt));
             Assert.True(candidates[0].Score > candidates[1].Score);
-            Assert.Equal("gemini", candidates[0].Provider.Id);
+            Assert.Equal("chatgpt", candidates[0].Provider.Id);
         }
 
         [Fact]
         public void BuildCandidates_ExactAliasWithPrompt_PrioritizesMatchedProviderAndStripsAlias()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
-            var candidates = QueryParser.BuildCandidates("ds 如何优化 SQL 查询", providers, enableAliasPrefix: true);
+            var candidates = QueryParser.BuildCandidates("p 如何优化 SQL 查询", providers, enableAliasPrefix: true);
 
-            Assert.Equal("deepseek", candidates[0].Provider.Id);
+            Assert.Equal("perplexity", candidates[0].Provider.Id);
             Assert.Equal("如何优化 SQL 查询", candidates[0].Prompt);
             Assert.True(candidates[0].IsAliasMatch);
             Assert.True(candidates[0].Score > candidates[1].Score);
 
             // 其余站点保留完整原始查询，防止误判
-            Assert.Equal("ds 如何优化 SQL 查询", candidates[1].Prompt);
+            Assert.Equal("p 如何优化 SQL 查询", candidates[1].Prompt);
         }
 
         [Fact]
         public void BuildCandidates_ExactAliasOnly_PrioritizesNewChatForThatProvider()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
-            var candidates = QueryParser.BuildCandidates("k", providers, enableAliasPrefix: true);
+            var candidates = QueryParser.BuildCandidates("c", providers, enableAliasPrefix: true);
 
-            Assert.Equal("kimi", candidates[0].Provider.Id);
+            Assert.Equal("claude", candidates[0].Provider.Id);
             Assert.Equal(string.Empty, candidates[0].Prompt);
             Assert.True(candidates[0].IsAliasMatch);
         }
@@ -51,33 +51,33 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
         public void BuildCandidates_SingleWordPrefix_PrioritizesMatchingProviderAndKeepsAskOptions()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
-            var candidates = QueryParser.BuildCandidates("deep", providers, enableAliasPrefix: true);
+            var candidates = QueryParser.BuildCandidates("perp", providers, enableAliasPrefix: true);
 
-            Assert.Equal("deepseek", candidates[0].Provider.Id);
+            Assert.Equal("perplexity", candidates[0].Provider.Id);
             Assert.Equal(string.Empty, candidates[0].Prompt);
-            Assert.Contains(candidates, c => c.Provider.Id == "gemini" && c.Prompt == "deep");
+            Assert.Contains(candidates, c => c.Provider.Id == "chatgpt" && c.Prompt == "perp");
         }
 
         [Fact]
         public void BuildCandidates_DisabledAliasPrefix_TreatsFirstWordAsPartOfPrompt()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
-            var candidates = QueryParser.BuildCandidates("g hello", providers, enableAliasPrefix: false);
+            var candidates = QueryParser.BuildCandidates("gpt hello", providers, enableAliasPrefix: false);
 
-            Assert.All(candidates, c => Assert.Equal("g hello", c.Prompt));
-            Assert.Equal("gemini", candidates[0].Provider.Id);
+            Assert.All(candidates, c => Assert.Equal("gpt hello", c.Prompt));
+            Assert.Equal("chatgpt", candidates[0].Provider.Id);
         }
 
         [Fact]
         public void MainQuery_ReturnsResultsWithContextMenus()
         {
             using var plugin = new Main();
-            var results = plugin.Query(new Query("aa g 写一首诗", "aa"));
+            var results = plugin.Query(new Query("aa gpt 写一首诗", "aa"));
 
             Assert.NotEmpty(results);
-            Assert.Contains("Gemini", results[0].Title);
+            Assert.Contains("ChatGPT", results[0].Title);
             Assert.Contains("写一首诗", results[0].Title);
-            Assert.Equal("https://gemini.google.com/app?q=%E5%86%99%E4%B8%80%E9%A6%96%E8%AF%97", results[0].ProgramArguments);
+            Assert.Equal("https://chatgpt.com/?q=%E5%86%99%E4%B8%80%E9%A6%96%E8%AF%97", results[0].ProgramArguments);
 
             var menus = plugin.LoadContextMenus(results[0]);
             Assert.Equal(3, menus.Count);
@@ -92,7 +92,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
                 new() { Key = "EnableAliasPrefix", Value = true },
                 new() { Key = "CopyPromptWhenNoUrlParam", Value = true },
                 new() { Key = "AlwaysCopyPrompt", Value = false },
-                new() { Key = "ProviderOrder", TextValue = "myai, ds, g" },
+                new() { Key = "ProviderOrder", TextValue = "myai, p, gpt" },
                 new() { Key = "CustomProviders", TextValue = "MyAI | myai | https://example.com/chat" },
             };
 
@@ -101,7 +101,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
                 options.Add(new PluginAdditionalOption
                 {
                     Key = ProviderRegistry.GetSettingKey(p.Id),
-                    Value = p.Id is "gemini" or "deepseek",
+                    Value = p.Id is "chatgpt" or "perplexity",
                 });
             }
 
@@ -111,8 +111,69 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
 
             Assert.Equal(3, results.Count);
             Assert.Contains("MyAI", results[0].Title);
-            Assert.Contains("DeepSeek", results[1].Title);
-            Assert.Contains("Gemini", results[2].Title);
+            Assert.Contains("Perplexity", results[1].Title);
+            Assert.Contains("ChatGPT", results[2].Title);
+        }
+
+        [Fact]
+        public void BuildCandidates_GlobalEmptySearch_ReturnsEmpty()
+        {
+            var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
+            var candidates = QueryParser.BuildCandidates("   ", providers, enableAliasPrefix: true, isGlobalQuery: true);
+
+            Assert.Empty(candidates);
+        }
+
+        [Fact]
+        public void BuildCandidates_GlobalSearch_ReturnsAllEnabledProvidersWithLowScoreAndNoAliasStripping()
+        {
+            var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
+            var candidates = QueryParser.BuildCandidates("g 写一段代码", providers, enableAliasPrefix: true, isGlobalQuery: true);
+
+            Assert.Equal(providers.Count, candidates.Count);
+            Assert.All(candidates, c =>
+            {
+                Assert.Equal("g 写一段代码", c.Prompt);
+                Assert.Equal(0, c.Score);
+                Assert.False(c.IsAliasMatch);
+            });
+            Assert.Equal(providers.Select(p => p.Id), candidates.Select(c => c.Provider.Id));
+        }
+
+        [Fact]
+        public void MainQuery_GlobalQuery_ReturnsAllEnabledProvidersAtLowScore()
+        {
+            using var plugin = new Main();
+            var results = plugin.Query(new Query("如何写快速排序", string.Empty));
+
+            Assert.Equal(5, results.Count);
+            Assert.All(results, r => Assert.Equal(0, r.Score));
+            Assert.Contains("ChatGPT", results[0].Title);
+            Assert.Contains("如何写快速排序", results[0].Title);
+        }
+
+        [Fact]
+        public void MainQuery_GlobalEmptyOrNoProviders_ReturnsEmpty()
+        {
+            using var plugin = new Main();
+            Assert.Empty(plugin.Query(new Query(string.Empty, string.Empty)));
+
+            var disableAll = ProviderRegistry.BuiltInProviders
+                .Select(p => new PluginAdditionalOption
+                {
+                    Key = ProviderRegistry.GetSettingKey(p.Id),
+                    Value = false,
+                })
+                .ToList();
+
+            plugin.UpdateSettings(new PowerLauncherPluginSettings { AdditionalOptions = disableAll });
+
+            // 全局模式下未启用任何 AI 时静默返回空，避免污染常规搜索
+            Assert.Empty(plugin.Query(new Query("hello", string.Empty)));
+
+            // 显式输入 aa 时仍提示用户去设置页启用 AI
+            var keywordResults = plugin.Query(new Query("aa", "aa"));
+            Assert.Single(keywordResults);
         }
     }
 }

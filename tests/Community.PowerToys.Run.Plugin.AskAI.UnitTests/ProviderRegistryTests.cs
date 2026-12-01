@@ -10,20 +10,23 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
     public class ProviderRegistryTests
     {
         [Fact]
-        public void DefaultResolvedProviders_IncludesTop10PopularAiSitesInOrder()
+        public void DefaultResolvedProviders_IncludesUrlPrefillDefaultSitesInOrder()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
 
             Assert.Equal(
-                new[] { "gemini", "chatgpt", "claude", "deepseek", "kimi", "perplexity", "grok", "doubao", "qwen", "yuanbao" },
+                new[] { "chatgpt", "claude", "perplexity", "grok", "google-ai" },
                 providers.Select(p => p.Id).ToArray());
         }
 
         [Fact]
-        public void BuiltInProviders_HaveUniqueIdsAliasesAndExistingIconFiles()
+        public void BuiltInProviders_HaveUniqueIdsAliasesUrlPromptSupportAndExistingIconFiles()
         {
             var providers = ProviderRegistry.BuiltInProviders;
-            Assert.True(providers.Count >= 36);
+            Assert.Equal(9, providers.Count);
+
+            // 所有内置站点均必须支持 URL 直接带入提问，避免手动粘贴
+            Assert.All(providers, p => Assert.True(p.SupportsUrlPrompt, $"Provider {p.Id} must support URL prompt"));
 
             // Id 与 Alias 不允许重复
             Assert.Equal(providers.Count, providers.Select(p => p.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
@@ -46,28 +49,28 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
         [Fact]
         public void ThemedProviders_ResolveDifferentIconsForDarkAndLightModes()
         {
-            var kimi = ProviderRegistry.BuiltInProviders.First(p => p.Id == "kimi");
+            var grok = ProviderRegistry.BuiltInProviders.First(p => p.Id == "grok");
             var chatgpt = ProviderRegistry.BuiltInProviders.First(p => p.Id == "chatgpt");
-            var gemini = ProviderRegistry.BuiltInProviders.First(p => p.Id == "gemini");
+            var claude = ProviderRegistry.BuiltInProviders.First(p => p.Id == "claude");
 
-            Assert.Equal("Images/providers/kimi.dark.png", kimi.ResolveIconPath(isLightTheme: false));
-            Assert.Equal("Images/providers/kimi.light.png", kimi.ResolveIconPath(isLightTheme: true));
+            Assert.Equal("Images/providers/grok.dark.png", grok.ResolveIconPath(isLightTheme: false));
+            Assert.Equal("Images/providers/grok.light.png", grok.ResolveIconPath(isLightTheme: true));
             Assert.Equal("Images/providers/chatgpt.dark.png", chatgpt.ResolveIconPath(isLightTheme: false));
             Assert.Equal("Images/providers/chatgpt.light.png", chatgpt.ResolveIconPath(isLightTheme: true));
-            Assert.Equal("Images/providers/gemini.png", gemini.ResolveIconPath(isLightTheme: true));
+            Assert.Equal("Images/providers/claude.png", claude.ResolveIconPath(isLightTheme: true));
         }
 
         [Fact]
         public void BuildTargetUrl_EncodesChineseAndSpecialCharacters()
         {
-            var gemini = ProviderRegistry.BuiltInProviders.First(p => p.Id == "gemini");
-            var deepseek = ProviderRegistry.BuiltInProviders.First(p => p.Id == "deepseek");
+            var chatgpt = ProviderRegistry.BuiltInProviders.First(p => p.Id == "chatgpt");
+            var customNoQuery = ProviderRegistry.ParseCustomProviders("MyChat | mc | https://example.com/chat")[0];
 
-            Assert.Equal("https://gemini.google.com/app", gemini.BuildTargetUrl("   "));
-            Assert.Equal("https://gemini.google.com/app?q=hello%20world%20%2B%20C%23", gemini.BuildTargetUrl("hello world + C#"));
-            Assert.Equal("https://chat.deepseek.com/", deepseek.BuildTargetUrl("帮我写代码"));
-            Assert.False(deepseek.SupportsUrlPrompt);
-            Assert.True(gemini.SupportsUrlPrompt);
+            Assert.Equal("https://chatgpt.com/", chatgpt.BuildTargetUrl("   "));
+            Assert.Equal("https://chatgpt.com/?q=hello%20world%20%2B%20C%23", chatgpt.BuildTargetUrl("hello world + C#"));
+            Assert.Equal("https://example.com/chat", customNoQuery.BuildTargetUrl("帮我写代码"));
+            Assert.False(customNoQuery.SupportsUrlPrompt);
+            Assert.True(chatgpt.SupportsUrlPrompt);
         }
 
         [Fact]
@@ -106,15 +109,15 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
         {
             var enabledStates = ProviderRegistry.BuiltInProviders.ToDictionary(
                 p => p.Id,
-                p => p.Id is "gemini" or "chatgpt" or "deepseek");
+                p => p.Id is "claude" or "chatgpt" or "perplexity");
 
-            string custom = "Gemini | gem | https://gemini.google.com/app | https://gemini.google.com/app?prompt={query}";
-            var providers = ProviderRegistry.ResolveEnabledProviders(enabledStates, custom, "ds, gem, gpt");
+            string custom = "Claude | cl | https://claude.ai/new | https://claude.ai/new?prompt={query}";
+            var providers = ProviderRegistry.ResolveEnabledProviders(enabledStates, custom, "p, cl, gpt");
 
-            Assert.Equal(new[] { "deepseek", "gemini", "chatgpt" }, providers.Select(p => p.Id).ToArray());
-            Assert.Equal("gem", providers[1].Alias);
-            Assert.Equal("Images/providers/gemini.png", providers[1].ResolveIconPath(isLightTheme: false));
-            Assert.Equal("https://gemini.google.com/app?prompt=test", providers[1].BuildTargetUrl("test"));
+            Assert.Equal(new[] { "perplexity", "claude", "chatgpt" }, providers.Select(p => p.Id).ToArray());
+            Assert.Equal("cl", providers[1].Alias);
+            Assert.Equal("Images/providers/claude.png", providers[1].ResolveIconPath(isLightTheme: false));
+            Assert.Equal("https://claude.ai/new?prompt=test", providers[1].BuildTargetUrl("test"));
         }
     }
 }

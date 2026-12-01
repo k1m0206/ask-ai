@@ -1,7 +1,7 @@
 {
   "ID": "9563FF6C1A5D40DCACF5FEA3122D9926",
   "ActionKeyword": "aa",
-  "IsGlobal": false,
+  "IsGlobal": true,
   "Name": "Ask AI",
   "Author": "k1m0206",
   "Version": "1.1.0",

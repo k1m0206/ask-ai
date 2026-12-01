@@ -24,11 +24,13 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
         private const int AliasExactScore = 2000;
         private const int PrefixFilterBaseScore = 1500;
         private const int DefaultBaseScore = 1000;
+        private const int GlobalResultScore = 0;
 
         public static List<AskAiCandidate> BuildCandidates(
             string? rawSearch,
             IReadOnlyList<AiProvider> enabledProviders,
-            bool enableAliasPrefix)
+            bool enableAliasPrefix,
+            bool isGlobalQuery = false)
         {
             var candidates = new List<AskAiCandidate>();
             if (enabledProviders.Count == 0)
@@ -37,6 +39,25 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
             }
 
             string trimmed = rawSearch?.Trim() ?? string.Empty;
+
+            // 0. 全局搜索模式（未输入 aa 直接在 Run 输入栏打字）：
+            //    - 空输入不展示，避免污染空闲启动器
+            //    - 不识别短别名，整句直接作为提问，防止搜索本地应用（如 c、g、k）时误触发
+            //    - 使用低分（0）排在本地应用/文件等常规结果下方，按配置顺序展示全部已启用 AI
+            if (isGlobalQuery)
+            {
+                if (string.IsNullOrEmpty(trimmed))
+                {
+                    return candidates;
+                }
+
+                for (int i = 0; i < enabledProviders.Count; i++)
+                {
+                    candidates.Add(new AskAiCandidate(enabledProviders[i], trimmed, GlobalResultScore, false));
+                }
+
+                return candidates;
+            }
 
             // 1. 无输入：展示全部已启用的 AI 站点，一键打开新对话页面
             if (string.IsNullOrEmpty(trimmed))
