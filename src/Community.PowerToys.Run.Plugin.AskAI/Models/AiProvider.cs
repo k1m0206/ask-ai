@@ -22,7 +22,15 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Models
 
         public string? PromptUrlTemplate { get; init; }
 
-        public string? IconPath { get; init; }
+        /// <summary>
+        /// 通用或深色主题下的图标相对路径。
+        /// </summary>
+        public string? IconPathDark { get; init; }
+
+        /// <summary>
+        /// 浅色主题下的图标相对路径（为空时回退到 IconPathDark）。
+        /// </summary>
+        public string? IconPathLight { get; init; }
 
         public bool EnabledByDefault { get; init; } = true;
 
@@ -34,6 +42,12 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Models
         public bool SupportsUrlPrompt =>
             !string.IsNullOrWhiteSpace(PromptUrlTemplate) &&
             PromptUrlTemplate.Contains(QueryPlaceholder, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// 根据当前 PowerToys 主题解析应展示的图标路径。
+        /// </summary>
+        public string? ResolveIconPath(bool isLightTheme) =>
+            isLightTheme ? (IconPathLight ?? IconPathDark) : (IconPathDark ?? IconPathLight);
 
         /// <summary>
         /// 根据用户输入生成最终要打开的浏览器地址。

@@ -87,30 +87,30 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
         public void MainUpdateSettings_AddsCustomProviderAndReordersResults()
         {
             using var plugin = new Main();
-            var settings = new PowerLauncherPluginSettings
+            var options = new List<PluginAdditionalOption>
             {
-                AdditionalOptions = new List<PluginAdditionalOption>
-                {
-                    new() { Key = "EnableAliasPrefix", Value = true },
-                    new() { Key = "CopyPromptWhenNoUrlParam", Value = true },
-                    new() { Key = "AlwaysCopyPrompt", Value = false },
-                    new() { Key = "ProviderOrder", TextValue = "poe, ds, g" },
-                    new() { Key = "CustomProviders", TextValue = "POE | poe | https://poe.com/" },
-                    new() { Key = ProviderRegistry.GetSettingKey("gemini"), Value = true },
-                    new() { Key = ProviderRegistry.GetSettingKey("deepseek"), Value = true },
-                    new() { Key = ProviderRegistry.GetSettingKey("chatgpt"), Value = false },
-                    new() { Key = ProviderRegistry.GetSettingKey("claude"), Value = false },
-                    new() { Key = ProviderRegistry.GetSettingKey("kimi"), Value = false },
-                    new() { Key = ProviderRegistry.GetSettingKey("perplexity"), Value = false },
-                    new() { Key = ProviderRegistry.GetSettingKey("grok"), Value = false },
-                },
+                new() { Key = "EnableAliasPrefix", Value = true },
+                new() { Key = "CopyPromptWhenNoUrlParam", Value = true },
+                new() { Key = "AlwaysCopyPrompt", Value = false },
+                new() { Key = "ProviderOrder", TextValue = "myai, ds, g" },
+                new() { Key = "CustomProviders", TextValue = "MyAI | myai | https://example.com/chat" },
             };
 
+            foreach (var p in ProviderRegistry.BuiltInProviders)
+            {
+                options.Add(new PluginAdditionalOption
+                {
+                    Key = ProviderRegistry.GetSettingKey(p.Id),
+                    Value = p.Id is "gemini" or "deepseek",
+                });
+            }
+
+            var settings = new PowerLauncherPluginSettings { AdditionalOptions = options };
             plugin.UpdateSettings(settings);
             var results = plugin.Query(new Query("aa", "aa"));
 
             Assert.Equal(3, results.Count);
-            Assert.Contains("POE", results[0].Title);
+            Assert.Contains("MyAI", results[0].Title);
             Assert.Contains("DeepSeek", results[1].Title);
             Assert.Contains("Gemini", results[2].Title);
         }

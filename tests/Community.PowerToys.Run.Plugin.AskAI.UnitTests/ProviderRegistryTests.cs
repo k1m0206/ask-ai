@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Community.PowerToys.Run.Plugin.AskAI.Services;
 using Xunit;
@@ -8,13 +10,51 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
     public class ProviderRegistryTests
     {
         [Fact]
-        public void DefaultResolvedProviders_IncludesPopularAiSitesInOrder()
+        public void DefaultResolvedProviders_IncludesTop10PopularAiSitesInOrder()
         {
             var providers = ProviderRegistry.ResolveEnabledProviders(null, null, null);
 
             Assert.Equal(
-                new[] { "gemini", "chatgpt", "claude", "deepseek", "kimi", "perplexity", "grok" },
+                new[] { "gemini", "chatgpt", "claude", "deepseek", "kimi", "perplexity", "grok", "doubao", "qwen", "yuanbao" },
                 providers.Select(p => p.Id).ToArray());
+        }
+
+        [Fact]
+        public void BuiltInProviders_HaveUniqueIdsAliasesAndExistingIconFiles()
+        {
+            var providers = ProviderRegistry.BuiltInProviders;
+            Assert.True(providers.Count >= 36);
+
+            // Id 与 Alias 不允许重复
+            Assert.Equal(providers.Count, providers.Select(p => p.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+            Assert.Equal(providers.Count, providers.Select(p => p.Alias).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+
+            // 校验每一个内置站点的深浅色图标文件都已正确复制到输出目录
+            string baseDir = AppContext.BaseDirectory;
+            foreach (var p in providers)
+            {
+                string? darkIcon = p.ResolveIconPath(isLightTheme: false);
+                string? lightIcon = p.ResolveIconPath(isLightTheme: true);
+
+                Assert.False(string.IsNullOrWhiteSpace(darkIcon), $"Missing dark icon for {p.Id}");
+                Assert.False(string.IsNullOrWhiteSpace(lightIcon), $"Missing light icon for {p.Id}");
+                Assert.True(File.Exists(Path.Combine(baseDir, darkIcon!)), $"Dark icon file not found: {darkIcon}");
+                Assert.True(File.Exists(Path.Combine(baseDir, lightIcon!)), $"Light icon file not found: {lightIcon}");
+            }
+        }
+
+        [Fact]
+        public void ThemedProviders_ResolveDifferentIconsForDarkAndLightModes()
+        {
+            var kimi = ProviderRegistry.BuiltInProviders.First(p => p.Id == "kimi");
+            var chatgpt = ProviderRegistry.BuiltInProviders.First(p => p.Id == "chatgpt");
+            var gemini = ProviderRegistry.BuiltInProviders.First(p => p.Id == "gemini");
+
+            Assert.Equal("Images/providers/kimi.dark.png", kimi.ResolveIconPath(isLightTheme: false));
+            Assert.Equal("Images/providers/kimi.light.png", kimi.ResolveIconPath(isLightTheme: true));
+            Assert.Equal("Images/providers/chatgpt.dark.png", chatgpt.ResolveIconPath(isLightTheme: false));
+            Assert.Equal("Images/providers/chatgpt.light.png", chatgpt.ResolveIconPath(isLightTheme: true));
+            Assert.Equal("Images/providers/gemini.png", gemini.ResolveIconPath(isLightTheme: true));
         }
 
         [Fact]
@@ -64,23 +104,16 @@ namespace Community.PowerToys.Run.Plugin.AskAI.UnitTests
         [Fact]
         public void ResolveEnabledProviders_AppliesOverrideAndCustomOrder()
         {
-            var enabledStates = new Dictionary<string, bool>
-            {
-                ["gemini"] = true,
-                ["chatgpt"] = true,
-                ["deepseek"] = true,
-                ["claude"] = false,
-                ["kimi"] = false,
-                ["perplexity"] = false,
-                ["grok"] = false,
-            };
+            var enabledStates = ProviderRegistry.BuiltInProviders.ToDictionary(
+                p => p.Id,
+                p => p.Id is "gemini" or "chatgpt" or "deepseek");
 
             string custom = "Gemini | gem | https://gemini.google.com/app | https://gemini.google.com/app?prompt={query}";
             var providers = ProviderRegistry.ResolveEnabledProviders(enabledStates, custom, "ds, gem, gpt");
 
             Assert.Equal(new[] { "deepseek", "gemini", "chatgpt" }, providers.Select(p => p.Id).ToArray());
             Assert.Equal("gem", providers[1].Alias);
-            Assert.Equal("Images/providers/gemini.png", providers[1].IconPath);
+            Assert.Equal("Images/providers/gemini.png", providers[1].ResolveIconPath(isLightTheme: false));
             Assert.Equal("https://gemini.google.com/app?prompt=test", providers[1].BuildTargetUrl("test"));
         }
     }

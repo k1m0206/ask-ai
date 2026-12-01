@@ -4,7 +4,7 @@
   "IsGlobal": false,
   "Name": "Ask AI",
   "Author": "k1m0206",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Language": "csharp",
   "Website": "https://github.com/k1m0206/ask-ai",
   "ExecuteFileName": "Community.PowerToys.Run.Plugin.AskAI.dll",

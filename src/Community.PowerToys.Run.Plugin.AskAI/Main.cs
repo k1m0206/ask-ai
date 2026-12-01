@@ -35,6 +35,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI
 
         private PluginInitContext? _context;
         private string _iconPath = "Images/AskAI.dark.png";
+        private bool _isLightTheme;
         private bool _disposed;
 
         private bool _enableAliasPrefix = true;
@@ -316,7 +317,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI
                 Title = title,
                 SubTitle = subtitle,
                 QueryTextDisplay = hasPrompt ? prompt : provider.Name,
-                IcoPath = provider.IconPath ?? _iconPath,
+                IcoPath = provider.ResolveIconPath(_isLightTheme) ?? _iconPath,
                 ProgramArguments = targetUrl,
                 Score = candidate.Score,
                 ContextData = contextData,
@@ -373,7 +374,8 @@ namespace Community.PowerToys.Run.Plugin.AskAI
 
         private void UpdateIconPath(Theme theme)
         {
-            _iconPath = theme == Theme.Light || theme == Theme.HighContrastWhite
+            _isLightTheme = theme == Theme.Light || theme == Theme.HighContrastWhite;
+            _iconPath = _isLightTheme
                 ? "Images/AskAI.light.png"
                 : "Images/AskAI.dark.png";
         }

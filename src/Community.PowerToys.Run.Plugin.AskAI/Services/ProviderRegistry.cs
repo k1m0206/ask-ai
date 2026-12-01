@@ -15,6 +15,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
     {
         public static IReadOnlyList<AiProvider> BuiltInProviders { get; } = new List<AiProvider>
         {
+            // === 默认启用的主力 AI（10 个） ===
             new()
             {
                 Id = "gemini",
@@ -22,7 +23,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "g",
                 NewChatUrl = "https://gemini.google.com/app",
                 PromptUrlTemplate = "https://gemini.google.com/app?q={query}",
-                IconPath = "Images/providers/gemini.png",
+                IconPathDark = "Images/providers/gemini.png",
                 EnabledByDefault = true,
             },
             new()
@@ -32,7 +33,8 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "gpt",
                 NewChatUrl = "https://chatgpt.com/",
                 PromptUrlTemplate = "https://chatgpt.com/?q={query}",
-                IconPath = "Images/providers/chatgpt.png",
+                IconPathDark = "Images/providers/chatgpt.dark.png",
+                IconPathLight = "Images/providers/chatgpt.light.png",
                 EnabledByDefault = true,
             },
             new()
@@ -42,7 +44,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "c",
                 NewChatUrl = "https://claude.ai/new",
                 PromptUrlTemplate = "https://claude.ai/new?q={query}",
-                IconPath = "Images/providers/claude.png",
+                IconPathDark = "Images/providers/claude.png",
                 EnabledByDefault = true,
             },
             new()
@@ -52,7 +54,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "ds",
                 NewChatUrl = "https://chat.deepseek.com/",
                 PromptUrlTemplate = null,
-                IconPath = "Images/providers/deepseek.png",
+                IconPathDark = "Images/providers/deepseek.png",
                 EnabledByDefault = true,
             },
             new()
@@ -62,7 +64,8 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "k",
                 NewChatUrl = "https://www.kimi.com/",
                 PromptUrlTemplate = null,
-                IconPath = "Images/providers/kimi.png",
+                IconPathDark = "Images/providers/kimi.dark.png",
+                IconPathLight = "Images/providers/kimi.light.png",
                 EnabledByDefault = true,
             },
             new()
@@ -72,7 +75,7 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "p",
                 NewChatUrl = "https://www.perplexity.ai/",
                 PromptUrlTemplate = "https://www.perplexity.ai/search?q={query}",
-                IconPath = "Images/providers/perplexity.png",
+                IconPathDark = "Images/providers/perplexity.png",
                 EnabledByDefault = true,
             },
             new()
@@ -82,18 +85,9 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "grok",
                 NewChatUrl = "https://grok.com/",
                 PromptUrlTemplate = "https://grok.com/?q={query}",
-                IconPath = "Images/providers/grok.png",
+                IconPathDark = "Images/providers/grok.dark.png",
+                IconPathLight = "Images/providers/grok.light.png",
                 EnabledByDefault = true,
-            },
-            new()
-            {
-                Id = "google-ai",
-                Name = "Google AI Mode",
-                Alias = "ai",
-                NewChatUrl = "https://www.google.com/search?udm=50",
-                PromptUrlTemplate = "https://www.google.com/search?udm=50&q={query}",
-                IconPath = "Images/providers/google-ai.png",
-                EnabledByDefault = false,
             },
             new()
             {
@@ -102,8 +96,8 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "db",
                 NewChatUrl = "https://www.doubao.com/chat/",
                 PromptUrlTemplate = null,
-                IconPath = "Images/providers/doubao.png",
-                EnabledByDefault = false,
+                IconPathDark = "Images/providers/doubao.png",
+                EnabledByDefault = true,
             },
             new()
             {
@@ -112,17 +106,295 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                 Alias = "qw",
                 NewChatUrl = "https://chat.qwen.ai/",
                 PromptUrlTemplate = null,
-                IconPath = "Images/providers/qwen.png",
+                IconPathDark = "Images/providers/qwen.png",
+                EnabledByDefault = true,
+            },
+            new()
+            {
+                Id = "yuanbao",
+                Name = "Yuanbao (腾讯元宝)",
+                Alias = "yb",
+                NewChatUrl = "https://yuanbao.tencent.com/chat",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/yuanbao.png",
+                EnabledByDefault = true,
+            },
+
+            // === Google 与国际主流 AI（设置页一键勾选启用） ===
+            new()
+            {
+                Id = "google-ai",
+                Name = "Google AI Mode",
+                Alias = "ai",
+                NewChatUrl = "https://www.google.com/search?udm=50",
+                PromptUrlTemplate = "https://www.google.com/search?udm=50&q={query}",
+                IconPathDark = "Images/providers/google-ai.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "aistudio",
+                Name = "Google AI Studio",
+                Alias = "studio",
+                NewChatUrl = "https://aistudio.google.com/prompts/new_chat",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/aistudio.dark.png",
+                IconPathLight = "Images/providers/aistudio.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "notebooklm",
+                Name = "NotebookLM",
+                Alias = "nb",
+                NewChatUrl = "https://notebooklm.google.com/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/notebooklm.dark.png",
+                IconPathLight = "Images/providers/notebooklm.light.png",
                 EnabledByDefault = false,
             },
             new()
             {
                 Id = "copilot",
-                Name = "Copilot",
+                Name = "Microsoft Copilot",
                 Alias = "cp",
                 NewChatUrl = "https://copilot.microsoft.com/",
                 PromptUrlTemplate = "https://copilot.microsoft.com/?q={query}",
-                IconPath = "Images/providers/copilot.png",
+                IconPathDark = "Images/providers/copilot.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "github-copilot",
+                Name = "GitHub Copilot",
+                Alias = "ghcp",
+                NewChatUrl = "https://github.com/copilot",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/githubcopilot.dark.png",
+                IconPathLight = "Images/providers/githubcopilot.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "mistral",
+                Name = "Mistral Le Chat",
+                Alias = "mistral",
+                NewChatUrl = "https://chat.mistral.ai/chat",
+                PromptUrlTemplate = "https://chat.mistral.ai/chat?q={query}",
+                IconPathDark = "Images/providers/mistral.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "meta-ai",
+                Name = "Meta AI",
+                Alias = "meta",
+                NewChatUrl = "https://www.meta.ai/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/meta-ai.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "poe",
+                Name = "Poe",
+                Alias = "poe",
+                NewChatUrl = "https://poe.com/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/poe.dark.png",
+                IconPathLight = "Images/providers/poe.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "cohere",
+                Name = "Cohere Coral",
+                Alias = "cohere",
+                NewChatUrl = "https://coral.cohere.com/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/cohere.png",
+                EnabledByDefault = false,
+            },
+
+            // === 更多国产热门 AI ===
+            new()
+            {
+                Id = "chatglm",
+                Name = "ChatGLM (智谱清言)",
+                Alias = "glm",
+                NewChatUrl = "https://chatglm.cn/main/alltoolsdetail",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/chatglm.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "zai",
+                Name = "Z.ai (智谱国际)",
+                Alias = "z",
+                NewChatUrl = "https://chat.z.ai/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/zai.dark.png",
+                IconPathLight = "Images/providers/zai.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "ernie",
+                Name = "Ernie (文心一言)",
+                Alias = "ernie",
+                NewChatUrl = "https://yiyan.baidu.com/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/ernie.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "minimax",
+                Name = "MiniMax (海螺 AI)",
+                Alias = "hl",
+                NewChatUrl = "https://chat.minimaxi.com/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/minimax.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "spark",
+                Name = "Spark (讯飞星火)",
+                Alias = "spark",
+                NewChatUrl = "https://xinghuo.xfyun.cn/desk",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/spark.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "stepfun",
+                Name = "StepFun (跃问)",
+                Alias = "step",
+                NewChatUrl = "https://yuewen.cn/chats/new",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/stepfun.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "tiangong",
+                Name = "Tiangong (天工 AI)",
+                Alias = "tg",
+                NewChatUrl = "https://www.tiangong.cn/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/tiangong.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "longcat",
+                Name = "LongCat (美团 AI)",
+                Alias = "lc",
+                NewChatUrl = "https://longcat.chat/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/longcat.dark.png",
+                IconPathLight = "Images/providers/longcat.light.png",
+                EnabledByDefault = false,
+            },
+
+            // === AI Agent、开发者与聚合平台 ===
+            new()
+            {
+                Id = "manus",
+                Name = "Manus",
+                Alias = "manus",
+                NewChatUrl = "https://manus.im/app",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/manus.dark.png",
+                IconPathLight = "Images/providers/manus.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "monica",
+                Name = "Monica",
+                Alias = "monica",
+                NewChatUrl = "https://monica.im/home/chat",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/monica.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "huggingface",
+                Name = "HuggingChat",
+                Alias = "hf",
+                NewChatUrl = "https://huggingface.co/chat/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/huggingface.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "openrouter",
+                Name = "OpenRouter Chat",
+                Alias = "or",
+                NewChatUrl = "https://openrouter.ai/chat",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/openrouter.dark.png",
+                IconPathLight = "Images/providers/openrouter.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "v0",
+                Name = "v0 (Vercel)",
+                Alias = "v0",
+                NewChatUrl = "https://v0.dev/",
+                PromptUrlTemplate = "https://v0.dev/?q={query}",
+                IconPathDark = "Images/providers/v0.dark.png",
+                IconPathLight = "Images/providers/v0.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "lovable",
+                Name = "Lovable",
+                Alias = "lovable",
+                NewChatUrl = "https://lovable.dev/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/lovable.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "flowith",
+                Name = "Flowith",
+                Alias = "flow",
+                NewChatUrl = "https://flowith.io/",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/flowith.dark.png",
+                IconPathLight = "Images/providers/flowith.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "phind",
+                Name = "Phind",
+                Alias = "phind",
+                NewChatUrl = "https://www.phind.com/",
+                PromptUrlTemplate = "https://www.phind.com/search?q={query}",
+                IconPathDark = "Images/providers/phind.dark.png",
+                IconPathLight = "Images/providers/phind.light.png",
+                EnabledByDefault = false,
+            },
+            new()
+            {
+                Id = "coze",
+                Name = "Coze (扣子)",
+                Alias = "coze",
+                NewChatUrl = "https://www.coze.cn/home",
+                PromptUrlTemplate = null,
+                IconPathDark = "Images/providers/coze.dark.png",
+                IconPathLight = "Images/providers/coze.light.png",
                 EnabledByDefault = false,
             },
         };
@@ -159,10 +431,11 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
 
                 if (existingIndex >= 0)
                 {
-                    // 允许通过自定义配置覆盖已有站点的 URL/别名，同时保留原有图标
+                    // 允许通过自定义配置覆盖已有站点的 URL/别名，同时保留原有双主题图标
                     resolved[existingIndex] = custom with
                     {
-                        IconPath = resolved[existingIndex].IconPath ?? custom.IconPath,
+                        IconPathDark = resolved[existingIndex].IconPathDark ?? custom.IconPathDark,
+                        IconPathLight = resolved[existingIndex].IconPathLight ?? custom.IconPathLight,
                     };
                 }
                 else
@@ -173,7 +446,11 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                         string.Equals(p.Id, custom.Id, StringComparison.OrdinalIgnoreCase));
 
                     resolved.Add(matchedBuiltIn is not null
-                        ? custom with { IconPath = matchedBuiltIn.IconPath }
+                        ? custom with
+                        {
+                            IconPathDark = matchedBuiltIn.IconPathDark,
+                            IconPathLight = matchedBuiltIn.IconPathLight,
+                        }
                         : custom);
                 }
             }
@@ -266,7 +543,8 @@ namespace Community.PowerToys.Run.Plugin.AskAI.Services
                     Alias = alias,
                     NewChatUrl = newChatUrl,
                     PromptUrlTemplate = promptUrlTemplate,
-                    IconPath = null,
+                    IconPathDark = null,
+                    IconPathLight = null,
                     EnabledByDefault = true,
                     IsCustom = true,
                 });
